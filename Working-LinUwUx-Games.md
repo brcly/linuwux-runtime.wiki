@@ -6,4 +6,6 @@ A lot of HV Bypasses will need to be updated for Linux. The team are working on 
 * Persona 3 Reloaded
 * Final Fantasy Tactics
 * Football Manager 26
+* Dragon's Dogma 2
+* Crimson Desert
 + possibly more.
