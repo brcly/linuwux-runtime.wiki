@@ -7,7 +7,7 @@ Same rule: **per game**, not `linuwux faugus-launcher`.
 3. Prefer:
 
 ```text
-~/.local/bin/linuwux
+linuwux
 ```
 
 as a prefix around the existing umu/Proton command, **or** set `LD_PRELOAD` to `~/.local/lib/liblinuwux.so` on that game only.

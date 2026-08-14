@@ -17,7 +17,7 @@ Work exists to persist preload across that path; it is **not** enabled as a supp
 - Need gamescope → add the game to **Steam** (non-Steam OK) and use:
 
 ```text
-~/.local/bin/linuwux %command%
+linuwux %command%
 ```
 
 with Steam’s gamescope options.

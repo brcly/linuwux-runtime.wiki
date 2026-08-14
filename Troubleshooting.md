@@ -24,7 +24,7 @@ See [Gamescope](Gamescope) — unsupported smooth path for now.
 Steam-style:
 
 ```text
-LINUWUX_DEBUG=1 ~/.local/bin/linuwux %command%
+LINUWUX_DEBUG=1 linuwux %command%
 ```
 
 Attach: `linuwux --version`, Proton build name, short description of game/DRM, and the log.

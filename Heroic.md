@@ -6,7 +6,7 @@ Apply LinUwUx **per game**, not by running `linuwux heroic`.
 2. Open the game → settings / advanced.
 3. Set Wine/Proton to **GE-Proton** or **CachyOS Proton**.
 4. Either:
-   - **Wrapper / command prefix:** `~/.local/bin/linuwux`
+   - **Wrapper / command prefix:** `linuwux`
    - **Environment:** `LD_PRELOAD` = `~/.local/lib/liblinuwux.so` (full path; append if a value already exists)
 
 <!-- Screenshot: Heroic game advanced → wrapper or env -->

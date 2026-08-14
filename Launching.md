@@ -19,13 +19,13 @@ LinUwUx must load into the **Wine/Proton game process**, not into Steam/Lutris/H
 
 | Method | Notes |
 |--------|--------|
-| `~/.local/bin/linuwux %command%` | Preferred; appends to existing `LD_PRELOAD` |
+| `linuwux %command%` | Preferred; appends to existing `LD_PRELOAD` (needs `~/.local/bin` on `PATH`) |
 | `LD_PRELOAD=…/liblinuwux.so` | Easy to clobber overlay/other preloads if you replace instead of append |
 
 ## Debug
 
 ```text
-LINUWUX_DEBUG=1 ~/.local/bin/linuwux %command%
+LINUWUX_DEBUG=1 linuwux %command%
 ```
 
 See [Troubleshooting](Troubleshooting).

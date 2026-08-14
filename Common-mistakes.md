@@ -37,7 +37,7 @@ can **replace** that list and break the overlay.
 Prefer the wrapper (appends for you):
 
 ```text
-~/.local/bin/linuwux %command%
+linuwux %command%
 ```
 
 If you set `LD_PRELOAD` by hand, append:

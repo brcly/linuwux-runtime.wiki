@@ -6,8 +6,10 @@
 2. Under **Launch options**:
 
 ```text
-~/.local/bin/linuwux %command%
+linuwux %command%
 ```
+
+Requires `~/.local/bin` on `PATH`. If Steam was already running when you fixed `PATH`, restart it once — or use `~/.local/bin/linuwux %command%` until you do.
 
 3. Compatibility tool: **GE-Proton** or **CachyOS Proton** (not stock Valve Proton).
 
@@ -20,7 +22,7 @@ Same launch option string. Add the game → set compatibility tool → set launc
 ## With MangoHud
 
 ```text
-~/.local/bin/linuwux mangohud %command%
+linuwux mangohud %command%
 ```
 
 Or use a Steam MangoHud toggle/script if you already have one — keep `linuwux` **outside** wrapping `mangohud` in the wrong order ([Common mistakes](Common-mistakes)).
@@ -28,7 +30,7 @@ Or use a Steam MangoHud toggle/script if you already have one — keep `linuwux`
 ## Debug
 
 ```text
-LINUWUX_DEBUG=1 ~/.local/bin/linuwux %command%
+LINUWUX_DEBUG=1 linuwux %command%
 ```
 
 ## Gamescope

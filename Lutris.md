@@ -20,7 +20,7 @@ That wraps the **Lutris UI**, not the game ([Common mistakes](Common-mistakes)).
 **System options** → **Command prefix**:
 
 ```text
-~/.local/bin/linuwux
+linuwux
 ```
 
 <!-- Screenshot: Lutris Configure → System options → Command prefix -->

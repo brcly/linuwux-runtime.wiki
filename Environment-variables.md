@@ -7,7 +7,7 @@
 | `PROTON_AVX=1` | Influence CPUID/AVX-related spoof details (see library behaviour) |
 | `PROTON_DISABLE_LSTEAMCLIENT` | Defaulted to `1` by the library if unset |
 | `WINEDLLOVERRIDES` | Library **appends** `winmm=n,b`, `version=n,b`, `reflex=n,b` when missing |
-| `LD_PRELOAD` | Must include `liblinuwux.so` for the **game** process; prefer `~/.local/bin/linuwux` so append is handled |
+| `LD_PRELOAD` | Must include `liblinuwux.so` for the **game** process; prefer the `linuwux` wrapper so append is handled |
 | `LINUWUX_PRELOAD` | Optional path override for the wrapper when finding the `.so` |
 
 Host HV / UMIP requirements are outside this project.
