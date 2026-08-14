@@ -15,6 +15,12 @@ Host `LD_PRELOAD` library for the LinUwUx / DenuvOwO path under **GE-Proton** an
 5. [Environment variables](Environment-variables)
 6. [Troubleshooting](Troubleshooting)
 
+## Scene packs (short)
+
+One `liblinuwux.so` covers **modern** and **legacy** Reflex / DenuvOwO layouts (auto-detected). Game markers beside the exe include `reflex.dll`, `reflex64.dll`, and `DenuvOwO.ini`.
+
+Older packs that ship `launcher.exe`: **do not use the launcher on Linux** — launch the **game `.exe`** directly, same as modern titles. See [Launching](Launching) and [Common mistakes](Common-mistakes).
+
 **Not covered here:** host hypervisor / UMIP / DKMS setup — see cs.rin.ru.
 
 **Repo:** [brcly/linuwux-runtime](https://github.com/brcly/linuwux-runtime)

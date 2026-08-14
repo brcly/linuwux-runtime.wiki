@@ -55,6 +55,12 @@ mangohud linuwux %command%     # often breaks
 
 Better: enable MangoHud in the launcher’s own toggle when available (Faugus, Heroic, etc.).
 
+## Using `launcher.exe` from an older pack
+
+**Wrong (on Linux):** set the game executable to `launcher.exe` from an older DenuvOwO release.
+
+**Right:** set the executable to the **game `.exe`** (same idea as modern titles). The Windows launcher is unnecessary under Proton/umu; LinUwUx still arms from markers next to that game binary (`reflex.dll`, `reflex64.dll`, or `DenuvOwO.ini`).
+
 ## Official Valve Proton
 
 Not supported. Use **GE-Proton** or **CachyOS Proton**.

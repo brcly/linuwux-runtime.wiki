@@ -6,6 +6,8 @@
 2. Confirm LinUwUx is on the **game** command, not `linuwux lutris` ([Common mistakes](Common-mistakes)).
 3. `linuwux --version` matches what you expect.
 4. Host-side DenuvOwO requirements (cs.rin) are actually in place.
+5. The game dir (beside the Windows target exe) has a marker: `reflex.dll`, `reflex64.dll`, or `DenuvOwO.ini`. With `LINUWUX_DEBUG=1` you should see `Found …` and `Found game: …` for the real game process — not only helper noise.
+6. If the pack includes `launcher.exe`, launch the **game binary** instead ([Common mistakes](Common-mistakes)).
 
 ## Log spam / hundreds of “loaded” lines
 
