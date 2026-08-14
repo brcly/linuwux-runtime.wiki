@@ -1,5 +1,7 @@
 # Install
 
+Before the library can help in-game, the **host** must meet DenuvOwO/LinUwUx CPU requirements (UMIP, and a hypervisor for CPUID faulting on some AMD/Deck systems). Overview: [Prerequisites](Prerequisites). Full steps: **[cs.rin.ru](https://csrin.org)**.
+
 ## Prebuilt (recommended)
 
 ```bash

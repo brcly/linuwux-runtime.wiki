@@ -10,4 +10,4 @@
 | `LD_PRELOAD` | Must include `liblinuwux.so` for the **game** process; prefer the `linuwux` wrapper so append is handled |
 | `LINUWUX_PRELOAD` | Optional path override for the wrapper when finding the `.so` |
 
-Host HV / UMIP requirements are outside this project.
+Host UMIP / CPUID-faulting / hypervisor setup is outside this library — see [Prerequisites](Prerequisites) and **[cs.rin.ru](https://csrin.org)**.
