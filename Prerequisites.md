@@ -1,33 +1,22 @@
 # Host prerequisites (UMIP & CPUID faulting)
 
-LinUwUx is an **LD_PRELOAD** library for GE-Proton / CachyOS Proton. It does **not** configure the host CPU or install a hypervisor. Those steps come from the **DenuvOwO / LinUwUx host setup** documented on **[cs.rin.ru](https://csrin.org)** (search the site for the current guide).
+`liblinuwux.so` is an `LD_PRELOAD` library. It does **not** change kernel settings, disable UMIP, or install a hypervisor. Those steps are separate system configuration.
 
 ## Why this matters
 
-The bypass method is incompatible with **User Mode Instruction Prevention (UMIP)** on CPUs that enable it — UMIP must be disabled where required.
+The protocol this library supports relies on:
 
-It also depends on **CPUID faulting** (`cpuid_fault`). CPUs that lack native support need a **hypervisor** to emulate that behaviour.
+- CPUID faulting being available (native or emulated)
+- UMIP being disabled on CPUs that enable it by default
 
-Without the correct host setup, the library can load and still fail at runtime.
+Without the correct host environment the library can still load and the process will simply fail later.
 
-## Who typically needs what
-
-| Concern | Often needed on |
-|--------|------------------|
-| **Disable UMIP** | Intel 9th gen and newer; AMD Ryzen 3000 and newer; Steam Deck |
-| **Hypervisor for CPUID faulting** | AMD Ryzen on AM4 (pre-7000); Steam Deck |
-
-Exact steps, kernel options, and tooling change over time — use the up-to-date material on **cs.rin.ru**, not this wiki.
+Exact kernel options, modules, and tooling change over time and differ by distribution / CPU generation. Consult current community documentation for the host-side steps relevant to your hardware.
 
 ### Steam Deck / SteamOS
 
-Deck users often use a Decky plugin such as **HV-Decky** to automate host setup. Details and install links belong with the cs.rin / Decky docs, not here.
+Deck users typically use existing Decky tooling for the host-side part. Details belong with those tools, not this wiki.
 
-## What this project does cover
+## What this project covers
 
-Install and per-game launch of `liblinuwux.so` — see [Install](Install) and [Launching](Launching).
-
-## Related
-
-- [Troubleshooting](Troubleshooting) — “host requirements not in place”
-- [Home](Home)
+Only the install and per-game launch of `liblinuwux.so`. See [Install](Install) and [Launching](Launching).
