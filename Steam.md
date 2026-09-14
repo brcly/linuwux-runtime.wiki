@@ -1,38 +1,59 @@
 # Steam
 
-## Launch options
+## Configure a game
 
-1. Right-click the game → **Properties**.
-2. Under **Launch options**:
+1. Complete [Prerequisites](Prerequisites) and [Install](Install).
+2. Right-click the game in your library and open **Properties**.
+3. Under **Compatibility**, select the Proton build you want to use if an override is needed. Valve Proton, Proton Experimental, and GE-Proton should work with the current runtime.
+4. Set **Launch Options** to:
 
 ```text
 linuwux %command%
 ```
 
-Requires `~/.local/bin` on `PATH`. If Steam was already running when you fixed `PATH`, restart it once — or use `~/.local/bin/linuwux %command%` until you do.
+If Steam cannot find `linuwux`, use its absolute path:
 
-3. Compatibility tool: **GE-Proton** or **CachyOS Proton** (not stock Valve Proton).
+```text
+/home/USERNAME/.local/bin/linuwux %command%
+```
 
-<!-- Screenshot: Steam Properties → Launch options -->
+Replace `USERNAME` with your Linux username. If you recently changed `PATH`, sign out and back in so Steam inherits the updated environment.
 
 ## Non-Steam games
 
-Same launch option string. Add the game → set compatibility tool → set launch options as above.
+Add the game's Windows executable as a non-Steam game, set its working directory and required arguments, and enable a Proton compatibility tool. Use the same launch options above.
 
-## With MangoHud
+## Optional variables
 
-```text
-linuwux mangohud %command%
-```
-
-Or use a Steam MangoHud toggle/script if you already have one — keep `linuwux` **outside** wrapping `mangohud` in the wrong order ([Common mistakes](Common-mistakes)).
-
-## Debug
+Put variables before `linuwux`:
 
 ```text
-LINUWUX_DEBUG=1 linuwux %command%
+PROTON_AVX=1 linuwux %command%
 ```
 
-## Gamescope
+AVX is optional; see [Environment variables](Environment-variables) for its effect.
 
-Steam + gamescope is the better-tested path. For third-party launchers see [Gamescope](Gamescope).
+## Gamescope and MangoHud
+
+Choose the example for the tool you want to use:
+
+```text
+gamescope -f -- linuwux %command%
+mangohud linuwux %command%
+MANGOHUD=1 linuwux %command%
+gamescope --mangoapp -f -- linuwux %command%
+```
+
+Each line is a separate launch option. See [Gamescope and MangoHud](Gamescope) for ordering and troubleshooting.
+
+## Flatpak Steam
+
+Both the wrapper and library must be accessible inside Steam's sandbox. Use the absolute wrapper path and follow [Flatpak and containers](Flatpak) if either file is inaccessible.
+
+## Collect logs
+
+```text
+LINUWUX_DEBUG=1 LINUWUX_LOG=/tmp/linuwux.log PROTON_LOG=1 linuwux %command%
+```
+
+This requests a LinUwUx log plus Proton's `steam-APPID.log`, normally in your home directory. Container paths can differ from host paths. See [Troubleshooting](Troubleshooting#collect-a-debug-log) for locating logs and reporting problems.

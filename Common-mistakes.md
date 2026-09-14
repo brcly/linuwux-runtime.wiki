@@ -1,70 +1,54 @@
 # Common mistakes
 
+## Using the old library path
+
+The Rust installer writes `~/.local/share/linuwux/LinUwUx.so`. The C runtime used `~/.local/lib/liblinuwux.so`.
+
+An old direct preload entry can keep loading the old library even after running the new installer. Follow [Updating and migration](Updating-and-migration) and keep only one runtime in the game's preload list.
+
+## Using the wrong launch field
+
+`linuwux` is a command prefix. Use `linuwux %command%` in Steam, or `linuwux` in another launcher's wrapper/prefix field. In Faugus, use **Launch Arguments**, not **Game Arguments**.
+
+Variables go before the command in Steam launch options:
+
+```text
+PROTON_AVX=1 linuwux %command%
+```
+
+Do not write `linuwux PROTON_AVX=1 %command%`: the wrapper will try to execute `PROTON_AVX=1` as a program.
+
 ## Wrapping the whole launcher
 
-**Wrong:**
+Commands such as `linuwux lutris`, `linuwux heroic`, and `linuwux faugus-launcher` apply the runtime to the frontend's process tree. Configure the individual game instead, as described in [Launching](Launching).
 
-```bash
-linuwux lutris
-linuwux lutris lutris:rungameid/5
-linuwux heroic
-linuwux faugus-launcher
-```
+Helpers in a correctly configured game's launch chain may still load the library. Multiple process IDs in a debug log are not by themselves proof of a configuration error.
 
-`linuwux` sets `LD_PRELOAD` and `exec`s its arguments. If the argument is **Lutris** (or another frontend), every UI helper process loads `liblinuwux.so`. The game may never get a clean, intentional setup — and logs fill with `[linuwux] v… loaded` lines.
+## Replacing existing preloads
 
-**Right:** apply LinUwUx only to the **game** command:
+A raw `LD_PRELOAD=/path/to/LinUwUx.so` assignment replaces the existing list. That can remove overlay or other library entries. Prefer the installed wrapper, which appends the library, or preserve the existing entries explicitly.
 
-| Launcher | Where |
-|----------|--------|
-| Steam | Per-game → Properties → Launch options |
-| Lutris | That game → Configure → command prefix or env |
-| Heroic | That game → settings → wrapper / env |
-| Faugus | Per-game launch options / env |
+## Using shell shortcuts in an environment table
 
-See [Steam](Steam), [Lutris](Lutris), [Heroic](Heroic), [Faugus](Faugus).
+GUI fields may treat `~`, `$HOME`, or `${LD_PRELOAD}` as literal text. Enter the real absolute path, for example `/home/USERNAME/.local/share/linuwux/LinUwUx.so`, with your username substituted.
 
-## Replacing LD_PRELOAD instead of appending
+The library path cannot contain spaces or colons: the dynamic loader treats them as preload separators. Shell quotes do not change that rule.
 
-Steam injects the overlay via `LD_PRELOAD`. A bare:
+## Following obsolete runtime instructions
 
-```text
-LD_PRELOAD=/home/you/.local/lib/liblinuwux.so %command%
-```
+These instructions belong to the previous implementation:
 
-can **replace** that list and break the overlay.
+- Running the installer with `sh`. The current installer requires `bash`.
+- Building with `./build.sh --install`. The current build command is `cargo xtask build`.
+- Checking `linuwux --version`. The wrapper has no version flag; record a release tag or library hash.
+- Restricting the runtime to GE-Proton or CachyOS Proton. The rewrite also expects Valve Proton and Proton Experimental to work.
+- Requiring adjacent marker files before the runtime can activate. The Rust runtime does not use that check.
+- Rejecting `mangohud linuwux` or all Gamescope configurations outside Steam. See the current [Gamescope and MangoHud](Gamescope) guide.
 
-Prefer the wrapper (appends for you):
+## Expecting installation to configure the host
 
-```text
-linuwux %command%
-```
+The installer does not disable UMIP or install CPUID emulation. A readable library can still fail at runtime if [Prerequisites](Prerequisites) are missing.
 
-If you set `LD_PRELOAD` by hand, append:
+## Looking for a log on the wrong side of a sandbox
 
-```text
-LD_PRELOAD=${LD_PRELOAD}:/home/you/.local/lib/liblinuwux.so %command%
-```
-
-## MangoHud order
-
-```text
-linuwux mangohud %command%     # OK
-mangohud linuwux %command%     # often breaks
-```
-
-Better: enable MangoHud in the launcher’s own toggle when available (Faugus, Heroic, etc.).
-
-## Using `launcher.exe` from an older pack
-
-**Wrong (on Linux):** set the game executable to `launcher.exe` from an older DenuvOwO release.
-
-**Right:** set the executable to the **game `.exe`** (same idea as modern titles). The Windows launcher is unnecessary under Proton/umu; LinUwUx still arms from markers next to that game binary (`reflex.dll`, `reflex64.dll`, or `DenuvOwO.ini`).
-
-## Official Valve Proton
-
-Not supported. Use **GE-Proton** or **CachyOS Proton**.
-
-## Gamescope on non-Steam launchers
-
-Not smoothly supported yet — see [Gamescope](Gamescope).
+`/tmp/linuwux.log` inside Flatpak may differ from the host's `/tmp/linuwux.log`. Choose a writable path you can retrieve from the launcher environment. A log also requires `LINUWUX_DEBUG=1`; see [Troubleshooting](Troubleshooting#collect-a-debug-log).

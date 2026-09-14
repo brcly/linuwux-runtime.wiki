@@ -1,21 +1,36 @@
-# LinUwUx documentation
+# LinUwUx Runtime
 
-Host `LD_PRELOAD` library that provides the userspace interpositions needed for software relying on a specific CPUID-faulting + signal protocol under **GE-Proton** and **CachyOS Proton**.
+LinUwUx is a Linux compatibility runtime for Windows games running through Wine or Proton. It keeps the CPU profile, Windows shared system data, clocks, signal handling, and Wine environment consistent across the game and its child processes.
 
-## Start here
+The runtime is written in Rust and distributed as a 64-bit preload library, `LinUwUx.so`. The `linuwux` wrapper loads it before the normal game command. LinUwUx does not replace Proton or modify game files and prefixes.
 
-1. [Prerequisites](Prerequisites) — host CPU / UMIP / `cpuid_fault` notes
-2. [Install](Install)
-3. [Common mistakes](Common-mistakes)
-4. [Launching](Launching) — then your launcher (Steam / Lutris / Heroic / Faugus / umu)
-5. [Gamescope](Gamescope)
-6. [Environment variables](Environment-variables)
-7. [Troubleshooting](Troubleshooting)
+These pages cover the Rust rewrite introduced in [v26.09.14](https://github.com/brcly/linuwux-runtime/releases/tag/v26.09.14). If you used the old C runtime, start with [Updating and migration](Updating-and-migration).
 
-## Protocol support (short)
+## Get started
 
-One `liblinuwux.so` covers the modern and legacy layouts (auto-detected). Marker files used only for process identification (never loaded): `reflex.dll`, `reflex64.dll`, `DenuvOwO.dll`, `DenuvOwO.ini`.
+1. Check the [host and runner prerequisites](Prerequisites).
+2. [Install LinUwUx](Install).
+3. Configure your game in [Steam](Steam), [Lutris](Lutris), [Heroic](Heroic), or [Faugus / UMU](Faugus).
 
-Older packages that ship `launcher.exe`: launch the game `.exe` directly on Linux. See [Launching](Launching) and [Common mistakes](Common-mistakes).
+For Steam, the basic per-game launch option is:
 
-Host configuration (UMIP, CPUID faulting support, optional hypervisor) is outside the scope of this repository.
+```text
+linuwux %command%
+```
+
+Valve Proton, Proton Experimental, GE-Proton, and UMU-managed builds should work with the current runtime. Compatibility still depends on the game, runner, and host configuration.
+
+## Guides
+
+| Task | Page |
+| --- | --- |
+| Understand command prefixes and direct preloading | [Launching](Launching) |
+| Use a sandboxed launcher | [Flatpak and containers](Flatpak) |
+| Add Gamescope or MangoHud | [Gamescope and MangoHud](Gamescope) |
+| Configure AVX or diagnostic logging | [Environment variables](Environment-variables) |
+| Replace an old installation or roll back a release | [Updating and migration](Updating-and-migration) |
+| Compile the Rust library | [Build from source](Build-from-source) |
+| Fix launch problems and collect logs | [Troubleshooting](Troubleshooting) |
+| Check common configuration errors | [Common mistakes](Common-mistakes) |
+
+Source code, releases, and issue reports live in the [project repository](https://github.com/brcly/linuwux-runtime).
